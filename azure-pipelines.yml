@@ -39,8 +39,9 @@ steps:
 
 # Deploy
 - task: AzureWebApp@1
+  displayName: Deploy to Azure Web App
   inputs:
-    azureSubscription: 'MyAzureConnection'    # 👈 service connection name
+    azureSubscription: 'MyAzureConnection'
     appType: 'webApp'
-    appName: 'welcome-asp-test'               # 👈 your Azure Web App name
+    appName: 'welcome-asp-test'
     package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
