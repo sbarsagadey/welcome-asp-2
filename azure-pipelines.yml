@@ -34,12 +34,13 @@ steps:
   inputs:
     command: 'build'
     projects: '**/*.csproj'
-    arguments: '--configuration Release'
+    arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+    zipAfterPublish: true
 
-# Step 4: Run tests (optional, if you have test projects)
-- task: DotNetCoreCLI@2
-  displayName: Test
+# Deploy
+- task: AzureWebApp@1
   inputs:
-    command: 'test'
-    projects: '**/*Tests/*.csproj'
-    arguments: '--configuration Release'
+    azureSubscription: 'MyAzureConnection'    # 👈 service connection name
+    appType: 'webApp'
+    appName: 'welcome-asp-test'               # 👈 your Azure Web App name
+    package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
